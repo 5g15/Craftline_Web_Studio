@@ -30,9 +30,9 @@ const PLANS: Plan[] = [
     accent: 'slate',
     subtitle: 'For solo shops, bakeries & neighbourhood stalls',
     fullPrice: '199',
-    fullNote: 'one-time · S$0/mo hosting',
+    fullNote: 'one-time, S$0/mo hosting',
     depositPrice: '99.50',
-    depositNote: '50% PayNow deposit · S$99.50 on launch',
+    depositNote: '50% PayNow deposit, S$99.50 on launch',
     features: [
       '1-page mobile-first site',
       '1-tap WhatsApp & Google Maps CTA',
@@ -50,9 +50,9 @@ const PLANS: Plan[] = [
     accent: 'coral',
     subtitle: 'For growing cafes, salons & service brands',
     fullPrice: '299',
-    fullNote: 'one-time · S$0/mo hosting',
+    fullNote: 'one-time, S$0/mo hosting',
     depositPrice: '149.50',
-    depositNote: '50% PayNow deposit · S$149.50 on launch',
+    depositNote: '50% PayNow deposit, S$149.50 on launch',
     features: [
       'Multi-section custom layout',
       'LocalBusiness JSON-LD local SEO',
@@ -72,15 +72,15 @@ const PLANS: Plan[] = [
     badge: 'best value',
     subtitle: 'For flagship local brands ready to stand out',
     fullPrice: '349',
-    fullNote: 'one-time · +S$50 over Showcase',
+    fullNote: 'one-time (+S$50 over Showcase)',
     depositPrice: '174.50',
-    depositNote: '50% PayNow deposit · S$174.50 on launch',
+    depositNote: '50% PayNow deposit, S$174.50 on launch',
     features: [
       '4–5 pages + 1–2 interactive 3D showcases',
       'Google Sheets self-editable menu & prices',
       'GA4 analytics + Search Console setup',
       '2 revision rounds + 3-min Loom training kit',
-      'S$0/mo hosting · optional S$35 ad-hoc edits',
+      'S$0/mo hosting, optional S$35 ad-hoc edits',
     ],
     ctaLabel: 'Start free preview',
     whatsappText:
@@ -131,7 +131,6 @@ export default function PricingBoard() {
       <div className="cl-pricing-wrap">
         <div className="cl-pricing-head">
           <div className="cl-pricing-title-group">
-            <span className="cl-pricing-eyebrow">Transparent Pricing · SGD</span>
             <h2 className="cl-pricing-title" id="cl-pricing-heading">
               Simple one-time <em>pricing</em>
             </h2>
@@ -154,10 +153,7 @@ export default function PricingBoard() {
                 <div className="cl-pricing-card-top">
                   <h3 className="cl-pricing-name">{plan.name}</h3>
                   {plan.badge && (
-                    <span className="cl-pricing-badge">
-                      <i className="cl-pricing-badge-dot" aria-hidden="true" />
-                      {plan.badge}
-                    </span>
+                    <span className="cl-pricing-badge">{plan.badge}</span>
                   )}
                 </div>
 
@@ -203,7 +199,7 @@ export default function PricingBoard() {
                   rel="noopener noreferrer"
                   className={`cl-pricing-cta ${plan.featured ? 'cl-pricing-cta--primary' : ''}`}
                 >
-                  {plan.ctaLabel} <span aria-hidden="true">→</span>
+                  {plan.ctaLabel}
                 </a>
               </article>
             )

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { brand, closing, whatsappLink } from '../content'
 import { useClock, useScrollProgress } from '../lib/hooks'
 import { scrollTo } from '../lib/lenis'
@@ -43,7 +43,30 @@ export default function Closing() {
 
 function LiveClock({ name, tz }: { name: string; tz: string }) {
   const t = useClock(tz)
-  return <span className="clock"><small><i className="clock__dot" aria-hidden />{name}</small>{t}</span>
+  return <span className="clock"><small>{name}</small>{t}</span>
+}
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(brand.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${brand.email}`
+    }
+  }
+  return (
+    <button
+      type="button"
+      className={`foot__copy-email ${copied ? 'is-copied' : ''}`}
+      onClick={copy}
+      aria-live="polite"
+    >
+      {copied ? 'Copied email' : brand.email}
+    </button>
+  )
 }
 
 export function Footer() {
@@ -59,12 +82,12 @@ export function Footer() {
           )}
         </div>
         <div className="foot__links">
-          <a href={`mailto:${brand.email}`}>{brand.email}</a>
+          <CopyEmail />
           {closing.links.map((l) => (
             <a key={l.href} href={l.href} onClick={(e) => { e.preventDefault(); scrollTo(l.href) }}>{l.label}</a>
           ))}
         </div>
-        <p className="foot__copy">© {new Date().getFullYear()} {brand.name} · {brand.location}. All rights reserved.</p>
+        <p className="foot__copy">© {new Date().getFullYear()} {brand.name}, {brand.location}. All rights reserved.</p>
       </div>
     </footer>
   )

@@ -204,13 +204,13 @@ export default function Proof() {
           </div>
           <div className="proof__side proof__side--r" aria-hidden>
             <span className="proof__big" key={`m${i}`}>{q.metric}</span>
-            <span className="proof__small" key={`c${i}`}>{q.category} · {q.tag}</span>
+            <span className="proof__small" key={`c${i}`}>{q.category} — {q.tag}</span>
             {i < n - 1 && <span className="proof__big proof__big--next" key={`nm${i}`}>{nx.metric}</span>}
           </div>
 
           <blockquote className="proof__quote" key={i} aria-live="polite">
             <p>{q.q}</p>
-            <cite>{q.title} <span>· {q.tag}</span></cite>
+            <cite>{q.title} <span>— {q.tag}</span></cite>
           </blockquote>
 
           <div className="wheel" ref={wheel} role="tablist" aria-label="Craftline standards">

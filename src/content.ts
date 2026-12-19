@@ -38,7 +38,7 @@ export interface PackageRow {
 export const brand = {
   name: 'Craftline Web Studio',
   shortName: 'Craftline',
-  location: 'Bishan · Singapore',
+  location: 'Bishan, Singapore',
   email: 'hello@craftlineweb.sg',
   whatsappNumber: '6580000000', // Placeholder SG number — replace when you get your business WhatsApp
   cta: 'Get a free preview',
@@ -70,11 +70,11 @@ export const why: {
 } = {
   statement: [
     'Great neighbourhood shops lose daily Google searchers to slow links and free banners.',
-    'So we build your real site first, hosted at S$0/month, launched in',
+    'So we build your working site first, hosted at S$0/month, launched in',
     { count: 48, unit: 'hrs' },
     'with zero lock-in.',
   ],
-  floatingPreview: { tone: 'matcha', label: 'Still Cafe · Live Preview', src: 'img/still-cafe.jpg' },
+  floatingPreview: { tone: 'matcha', label: 'Still Cafe preview', src: 'img/still-cafe.jpg' },
   scatterIntro: 'Built for how Singapore customers actually buy. ',
   scatterBody: 'Fast mobile load on 4G, interactive menus you can edit in Google Sheets, 1-tap WhatsApp orders, and Google Maps SEO wired cleanly from day one.',
   photos: [
@@ -102,7 +102,7 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Sample concept: Kora Brews',
+      tag: 'Concept: Kora Brews',
       text: 'Replace watermarked Wix or Carrd links with an editorial mobile menu, interactive 3D drink or pastry hero, live Singapore Time open/closed status, and direct Google Maps routing.',
       ph: { tone: 'matcha', label: 'Cafes & Matcha · Kora Brews Concept', src: 'img/niche-cafes.jpg' },
       seed: 11,
@@ -115,7 +115,7 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Sample concept: Hearth & Crumb',
+      tag: 'Concept: Hearth & Crumb',
       text: 'Turn Google searchers into high-ticket custom cake and festive bake enquiries with a pre-filled WhatsApp order builder, walk-in vs. delivery pricing clarity, and an editable seasonal menu.',
       ph: { tone: 'terracotta', label: 'Custom Bakeries · Hearth & Crumb Concept', src: 'img/niche-bakeries.jpg' },
       seed: 23,
@@ -128,7 +128,7 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Sample concept: Iron & Fade',
+      tag: 'Concept: Iron & Fade',
       text: 'Move beyond mobile Facebook pages with a sharp dark-mode rate card, branch switcher across all outlets, barber showcase, and one-tap WhatsApp slot booking.',
       ph: { tone: 'charcoal', label: 'Barbershops · Iron & Fade Concept', src: 'img/niche-barbers.jpg' },
       seed: 37,
@@ -141,7 +141,7 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Sample concept: Mochi Paws',
+      tag: 'Concept: Mochi Paws',
       text: 'Eliminate repetitive pricing DMs with a clean Small/Medium/Large grooming estimator that feeds directly into a pre-filled WhatsApp appointment request—no Wix banners, no monthly bloat.',
       ph: { tone: 'slate', label: 'Pet Groomers · Mochi Paws Concept', src: 'img/niche-pets.jpg' },
       seed: 41,
@@ -154,7 +154,7 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Sample concept: Stem & Clay',
+      tag: 'Concept: Stem & Clay',
       text: 'Showcase bouquets and grand-opening stands sorted by budget and occasion, paired with 3D product previews and instant custom-order WhatsApp triggers.',
       ph: { tone: 'crimson', label: 'Florists · Stem & Clay Concept', src: 'img/niche-florists.jpg' },
       seed: 53,
@@ -175,8 +175,8 @@ export const process: { title: string; titleEm: string; steps: Step[] } = {
     {
       n: '02',
       title: 'Free live preview',
-      ph: { tone: 'terracotta', label: '02 · Real mobile preview link', src: 'img/niche-barbers.jpg' },
-      text: 'Before you spend a dollar, we build a working preview site using your real shop name, address, hours, and menu so you can test it on your own phone.',
+      ph: { tone: 'terracotta', label: 'Mobile preview link', src: 'img/niche-barbers.jpg' },
+      text: 'Before you spend a dollar, we build a working preview site using your shop name, address, hours, and menu so you can test it on your own phone.',
     },
     {
       n: '03',
@@ -204,7 +204,7 @@ export const proof: { title: string; hint: string; caption: string; list: ProofC
   hint: 'Scroll, drag or use the arrow keys',
   caption: 'Twelve practical standards baked into every Craftline Web Studio build for Singapore businesses.',
   list: [
-    { q: 'See your real website working on your phone before you pay a single dollar.', title: 'Zero-Risk Spec Preview', tag: 'S$0 upfront', category: 'Model', metric: '0%', badge: 'RISK' },
+    { q: 'See your working website on your phone before you pay a single dollar.', title: 'Zero-Risk Spec Preview', tag: 'S$0 upfront', category: 'Model', metric: '0%', badge: 'RISK' },
     { q: 'Static hosting on Cloudflare Pages means S$0/month hosting bills—forever.', title: 'No Monthly Retainers', tag: 'Cloudflare Pages', category: 'Hosting', metric: 'S$0', badge: 'HOSTING' },
     { q: 'Your custom .com or .sg domain stays registered in your own name with zero lock-in.', title: '100% Client Ownership', tag: 'Direct registrar', category: 'Ownership', metric: '100%', badge: 'OWNED' },
     { q: 'Every button routes straight into a pre-filled WhatsApp message so you close faster.', title: 'WhatsApp-First Funnel', tag: 'Pre-filled CTAs', category: 'Conversion', metric: '1-TAP', badge: 'WA' },

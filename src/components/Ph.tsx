@@ -14,7 +14,7 @@ type PhProps = {
 export default function Ph({ tone = 'charcoal', label, src, alt, className = '', style, children, ...rest }: PhProps) {
   return (
     <div className={`ph ph--${tone} ${className}`} style={style} {...rest}>
-      {src ? <img src={src} alt={alt || label || ''} loading="lazy" decoding="async" /> : <span className="ph__grain" aria-hidden />}
+      {src && <img src={src} alt={alt || label || ''} loading="lazy" decoding="async" />}
       {!src && label && <span className="ph__cap">{label}</span>}
       {children}
     </div>
