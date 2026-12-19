@@ -7,7 +7,7 @@ import Why from './components/Why'
 import Showcase from './components/Showcase'
 import Process from './components/Process'
 import Proof from './components/Proof'
-import Packages from './components/Packages'
+import PricingBoard from './components/pricing/PricingBoard'
 import Closing, { Footer } from './components/Closing'
 
 export default function App() {
@@ -33,7 +33,7 @@ export default function App() {
         <Showcase />
         <Process />
         <Proof />
-        <Packages />
+        <PricingBoard />
         <Closing />
       </main>
       <Footer />

@@ -51,7 +51,7 @@ export const nav = [
   { label: 'Why', href: '#why' },
   { label: 'Work', href: '#showcase' },
   { label: 'Process', href: '#process' },
-  { label: 'Pricing', href: '#packages' },
+  { label: 'Pricing', href: '#pricing' },
 ]
 
 export const hero = {
@@ -78,7 +78,7 @@ export const why: {
   scatterIntro: 'Built for how Singapore customers actually buy. ',
   scatterBody: 'Fast mobile load on 4G, interactive menus you can edit in Google Sheets, 1-tap WhatsApp orders, and Google Maps SEO wired cleanly from day one.',
   photos: [
-    { tone: 'matcha', label: 'Still Cafe · AMK Preview', src: 'img/still-cafe.jpg' },
+    { tone: 'matcha', label: 'Kora Brews · Matcha Preview', src: 'img/niche-cafes.jpg' },
     { tone: 'crimson', label: '3D Hero Showcase', src: 'img/tunnel-3d-hero.jpg' },
     { tone: 'espresso', label: 'Mobile Menu & Search', src: 'img/tunnel-mobile-menu.jpg' },
     { tone: 'charcoal', label: '1-Tap WhatsApp Orders', src: 'img/tunnel-whatsapp-order.jpg' },
@@ -102,9 +102,9 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Featured concept: Still Cafe (AMK)',
+      tag: 'Sample concept: Kora Brews',
       text: 'Replace watermarked Wix or Carrd links with an editorial mobile menu, interactive 3D drink or pastry hero, live Singapore Time open/closed status, and direct Google Maps routing.',
-      ph: { tone: 'matcha', label: 'Cafes & Matcha · Still Cafe Concept', src: 'img/still-cafe.jpg' },
+      ph: { tone: 'matcha', label: 'Cafes & Matcha · Kora Brews Concept', src: 'img/niche-cafes.jpg' },
       seed: 11,
     },
     {
@@ -115,9 +115,9 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: '0% commission direct cake orders',
+      tag: 'Sample concept: Hearth & Crumb',
       text: 'Turn Google searchers into high-ticket custom cake and festive bake enquiries with a pre-filled WhatsApp order builder, walk-in vs. delivery pricing clarity, and an editable seasonal menu.',
-      ph: { tone: 'terracotta', label: 'Custom Bakeries · Cake Order Funnel', src: 'img/tunnel-bakery-funnel.jpg' },
+      ph: { tone: 'terracotta', label: 'Custom Bakeries · Hearth & Crumb Concept', src: 'img/niche-bakeries.jpg' },
       seed: 23,
     },
     {
@@ -128,9 +128,9 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Multi-outlet switcher + instant booking',
+      tag: 'Sample concept: Iron & Fade',
       text: 'Move beyond mobile Facebook pages with a sharp dark-mode rate card, branch switcher across all outlets, barber showcase, and one-tap WhatsApp slot booking.',
-      ph: { tone: 'charcoal', label: 'Barbershops · Dark Mode Rate Card' },
+      ph: { tone: 'charcoal', label: 'Barbershops · Iron & Fade Concept', src: 'img/niche-barbers.jpg' },
       seed: 37,
     },
     {
@@ -141,9 +141,9 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Breed-size rate estimator',
+      tag: 'Sample concept: Mochi Paws',
       text: 'Eliminate repetitive pricing DMs with a clean Small/Medium/Large grooming estimator that feeds directly into a pre-filled WhatsApp appointment request—no Wix banners, no monthly bloat.',
-      ph: { tone: 'slate', label: 'Pet Groomers · Breed Rate Estimator' },
+      ph: { tone: 'slate', label: 'Pet Groomers · Mochi Paws Concept', src: 'img/niche-pets.jpg' },
       seed: 41,
     },
     {
@@ -154,9 +154,9 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       hostingCost: 0,
       turnaroundHrs: 48,
       startingPrice: 199,
-      tag: 'Occasion & budget filters',
+      tag: 'Sample concept: Stem & Clay',
       text: 'Showcase bouquets and grand-opening stands sorted by budget and occasion, paired with 3D product previews and instant custom-order WhatsApp triggers.',
-      ph: { tone: 'crimson', label: 'Florists · Occasion & Budget Filter' },
+      ph: { tone: 'crimson', label: 'Florists · Stem & Clay Concept', src: 'img/niche-florists.jpg' },
       seed: 53,
     },
   ],
@@ -169,13 +169,13 @@ export const process: { title: string; titleEm: string; steps: Step[] } = {
     {
       n: '01',
       title: 'Audit your listing',
-      ph: { tone: 'charcoal', label: '01 · Google Maps & conversion audit' },
+      ph: { tone: 'charcoal', label: '01 · Google Maps & conversion audit', src: 'img/process-audit.jpg' },
       text: 'We review your Google Business Profile, reviews, menu, and current link to spot every leak costing you walk-ins or direct enquiries.',
     },
     {
       n: '02',
       title: 'Free live preview',
-      ph: { tone: 'terracotta', label: '02 · Real mobile preview link', src: 'img/still-cafe.jpg' },
+      ph: { tone: 'terracotta', label: '02 · Real mobile preview link', src: 'img/niche-barbers.jpg' },
       text: 'Before you spend a dollar, we build a working preview site using your real shop name, address, hours, and menu so you can test it on your own phone.',
     },
     {
@@ -293,6 +293,6 @@ export const closing = {
     { label: 'Why Craftline', href: '#why' },
     { label: 'Niches & Work', href: '#showcase' },
     { label: 'Process', href: '#process' },
-    { label: 'Pricing', href: '#packages' },
+    { label: 'Pricing', href: '#pricing' },
   ],
 }

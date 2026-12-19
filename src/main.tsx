@@ -8,7 +8,6 @@ import './styles/why.css'
 import './styles/showcase.css'
 import './styles/process.css'
 import './styles/proof.css'
-import './styles/packages.css'
 import './styles/closing.css'
 import App from './App'
 

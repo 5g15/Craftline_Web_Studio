@@ -8,21 +8,40 @@ import Odometer from './Odometer'
 export default function Showcase() {
   const [active, setActive] = useState(0)
   const [shown, setShown] = useState(0)
+  const [exiting, setExiting] = useState<number | null>(null)
+  const [dir, setDir] = useState<'right' | 'left'>('right')
   const [out, setOut] = useState(true)
-  const t = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const [ref, inView] = useReveal<HTMLElement>({ threshold: 0.25 })
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const [ref, inView] = useReveal<HTMLElement>({ threshold: 0.18 })
   const n = showcase.list[shown]
+  const prev = exiting !== null ? showcase.list[exiting] : null
 
   useEffect(() => {
     if (!inView) return
-    showcase.list.forEach((x) => { if (x.ph.src) { const im = new Image(); im.src = x.ph.src } })
+    showcase.list.forEach((x) => {
+      if (x.ph.src) {
+        const im = new Image()
+        im.src = x.ph.src
+      }
+    })
   }, [inView])
+
+  useEffect(() => () => clearTimeout(timer.current), [])
 
   const pick = (i: number) => {
     if (i === active) return
-    setActive(i); setOut(false)
-    clearTimeout(t.current)
-    t.current = setTimeout(() => { setShown(i); requestAnimationFrame(() => setOut(true)) }, 420)
+    // Option to the right of previous => swipe current slide to the right; to the left => left
+    const nextDir: 'right' | 'left' = i > active ? 'right' : 'left'
+    setDir(nextDir)
+    setActive(i)
+    setExiting(shown)
+    setShown(i)
+    setOut(false)
+    clearTimeout(timer.current)
+    requestAnimationFrame(() => setOut(true))
+    timer.current = setTimeout(() => {
+      setExiting(null)
+    }, 520)
   }
 
   return (
@@ -32,16 +51,42 @@ export default function Showcase() {
           <h2 className="display">{showcase.title[0]}<br />{showcase.title[1]}</h2>
         </div>
 
-        <div className="chips" role="tablist">
+        <div className="chips" role="tablist" aria-label="Business niches">
           {showcase.list.map((x, i) => (
-            <button key={x.id} role="tab" aria-selected={i === active} className={`chip ${i === active ? 'is-on' : ''}`} onClick={() => pick(i)}>{x.name}</button>
+            <button
+              key={x.id}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              className={`chip ${i === active ? 'is-on' : ''}`}
+              onClick={() => pick(i)}
+            >
+              {x.name}
+            </button>
           ))}
         </div>
 
         <div className={`niche ${out && inView ? 'is-out' : ''}`}>
           <div className="niche__stage">
             <div className="niche__disk"><SpecDisk seed={n.seed} name={n.name} /></div>
-            <Ph tone={n.ph.tone} label={n.ph.label} src={n.ph.src} className="niche__img" key={n.id} />
+            <div className="niche__viewport">
+              {prev && (
+                <Ph
+                  key={`exit-${prev.id}-${dir}`}
+                  tone={prev.ph.tone}
+                  label={prev.ph.label}
+                  src={prev.ph.src}
+                  className={`niche__img is-exit-${dir}`}
+                />
+              )}
+              <Ph
+                key={`enter-${n.id}`}
+                tone={n.ph.tone}
+                label={n.ph.label}
+                src={n.ph.src}
+                className={`niche__img ${prev ? `is-enter-${dir}` : ''}`}
+              />
+            </div>
           </div>
           <div className="niche__info">
             <p className="niche__tag">{n.tag}</p>

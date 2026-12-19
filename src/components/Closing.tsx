@@ -4,6 +4,7 @@ import { useClock, useScrollProgress } from '../lib/hooks'
 import { scrollTo } from '../lib/lenis'
 import { LogoMark } from './Nav'
 import Eclipse from './Eclipse'
+import GummyCta from './GummyCta'
 
 export default function Closing() {
   const ref = useRef<HTMLElement>(null)
@@ -29,14 +30,11 @@ export default function Closing() {
           <h2 className="closing__title">
             {closing.title.map((l) => <span key={l}>{l}</span>)}
           </h2>
-          <a
+          <GummyCta
+            idleLabel={brand.cta}
+            doneLabel="Opening WhatsApp"
             href={whatsappLink('Hi Isaac! I would like to request a free preview site from Craftline Web Studio.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            {brand.cta} <span>→</span>
-          </a>
+          />
         </div>
       </div>
     </section>
