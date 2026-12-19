@@ -1,6 +1,8 @@
 import { useState, type MouseEvent } from 'react'
-import { brand, nav } from '../content'
+import { brand, nav, whatsappLink } from '../content'
 import { scrollTo } from '../lib/lenis'
+
+const previewHref = whatsappLink('Hi Isaac! I would like to request a free preview site from Craftline Web Studio.')
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
@@ -14,12 +16,12 @@ export default function Nav() {
         <nav className="nav__links">
           {nav.map((l) => <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>{l.label}</a>)}
         </nav>
-        <a href="#pricing" className="nav__cta" onClick={(e) => go(e, '#pricing')}>{brand.cta}</a>
+        <a href={previewHref} target="_blank" rel="noopener noreferrer" className="nav__cta">{brand.cta}</a>
         <button className="nav__burger" aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
       </div>
       <div className="nav__sheet">
         {nav.map((l) => <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>{l.label}</a>)}
-        <a href="#pricing" onClick={(e) => go(e, '#pricing')}>{brand.cta}</a>
+        <a href={previewHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{brand.cta}</a>
       </div>
     </header>
   )
