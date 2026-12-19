@@ -2,6 +2,8 @@
   background: var(--ink);
   padding: clamp(120px, 18vh, 180px) 0 16vh;
   position: relative;
+  z-index: 5;
+  isolation: isolate;
   overflow: hidden;
   scroll-margin-top: 84px;
 }
@@ -19,7 +21,7 @@
 .showcase__head { display: grid; gap: 28px; position: relative; z-index: 2; }
 .chips {
   position: relative;
-  z-index: 10;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -27,9 +29,11 @@
 }
 .chips .chip {
   position: relative;
-  z-index: 10;
+  z-index: 20;
   pointer-events: auto;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .niche { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5vw; align-items: center; position: relative; z-index: 2; }
@@ -49,6 +53,7 @@
   background: #0d0c0e;
   border: 1px solid var(--line-d);
   box-shadow: 30px 0 60px -20px rgba(0, 0, 0, 0.85);
+  touch-action: pan-y;
 }
 .niche__img {
   position: absolute;

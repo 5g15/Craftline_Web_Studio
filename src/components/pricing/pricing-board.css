@@ -104,6 +104,8 @@
   color: #a6a29a;
   white-space: nowrap;
   transition: color 220ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .cl-pricing-seg-btn.is-active {
@@ -377,6 +379,8 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: background 240ms ease, border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .cl-pricing-cta:hover {

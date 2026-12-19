@@ -12,6 +12,7 @@ export default function Showcase() {
   const [dir, setDir] = useState<'right' | 'left'>('right')
   const [out, setOut] = useState(true)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const touchStartX = useRef<number | null>(null)
   const [ref, inView] = useReveal<HTMLElement>({ threshold: 0.18 })
   const n = showcase.list[shown]
   const prev = exiting !== null ? showcase.list[exiting] : null
@@ -69,7 +70,18 @@ export default function Showcase() {
         <div className={`niche ${out && inView ? 'is-out' : ''}`}>
           <div className="niche__stage">
             <div className="niche__disk"><SpecDisk seed={n.seed} name={n.name} /></div>
-            <div className="niche__viewport">
+            <div
+              className="niche__viewport"
+              onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null) return
+                const dx = e.changedTouches[0].clientX - touchStartX.current
+                touchStartX.current = null
+                if (Math.abs(dx) < 40) return
+                if (dx < 0 && active < showcase.list.length - 1) pick(active + 1)
+                else if (dx > 0 && active > 0) pick(active - 1)
+              }}
+            >
               {prev && (
                 <Ph
                   key={`exit-${prev.id}-${dir}`}

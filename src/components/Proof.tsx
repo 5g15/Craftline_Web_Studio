@@ -42,9 +42,19 @@ export default function Proof() {
   const cards = useRef<(HTMLButtonElement | null)[]>([])
   const drag = useRef<Drag | null>(null)
 
+  const getTiming = () => {
+    const vh = window.innerHeight
+    const mobile = window.innerWidth <= 768
+    const boxH = ref.current?.getBoundingClientRect().height || vh * (mobile ? 2.4 : 6.17)
+    if (!mobile) return { rot0: ROT0, step: STEP, gEnd: 0.95, rStart: 0.7, rDur: 0.45 }
+    const rot0 = 0.4
+    const avail = Math.max(0.5, boxH / vh - 1.0 - rot0)
+    return { rot0, step: avail / Math.max(1, n - 1), gEnd: 0.35, rStart: 0.22, rDur: 0.22 }
+  }
   const yFor = (k: number) => {
+    const { rot0, step } = getTiming()
     const top = ref.current!.getBoundingClientRect().top + window.scrollY
-    return top + (ROT0 + k * STEP) * window.innerHeight
+    return top + (rot0 + k * step) * window.innerHeight
   }
   const goTo = (k: number, fast?: boolean) => {
     k = clamp(k, 0, n - 1)
@@ -62,10 +72,11 @@ export default function Proof() {
       const vh = window.innerHeight, vw = window.innerWidth
       const box = ref.current.getBoundingClientRect()
       if (box.top > vh * 1.2 || box.bottom < -vh * 0.2) return
+      const { rot0, step, gEnd, rStart, rDur } = getTiming()
       const t = -box.top / vh
 
-      const g = clamp(t / 0.95, 0, 1)
-      const r = clamp((t - 0.7) / 0.45, 0, 1)
+      const g = clamp(t / gEnd, 0, 1)
+      const r = clamp((t - rStart) / rDur, 0, 1)
       const shot = document.querySelector<HTMLElement>('.shot')
       const b = shot && shot.offsetParent ? shot.getBoundingClientRect() : null
       const x = b ? b.left + b.width / 2 : vw / 2
@@ -76,7 +87,7 @@ export default function Proof() {
       inner.current.style.setProperty('--r', (r * r * (3 - 2 * r)).toFixed(3))
       pin.current!.style.pointerEvents = r > 0.5 ? 'auto' : 'none'
 
-      const raw = clamp((t - ROT0) / STEP, 0, n - 1)
+      const raw = clamp((t - rot0) / step, 0, n - 1)
       const target = drag.current ? raw : settle(raw)
       const prev = disp
       disp += (target - disp) * (1 - Math.exp(-dt * 9))
@@ -125,7 +136,8 @@ export default function Proof() {
       const dx = e.clientX - d.x
       if (!d.moved && Math.abs(dx) < 6) return
       if (!d.moved) { d.moved = true; el.setPointerCapture(e.pointerId); el.classList.add('is-drag') }
-      const y = d.y0 - (dx / gapPx()) * STEP * window.innerHeight
+      const { step } = getTiming()
+      const y = d.y0 - (dx / gapPx()) * step * window.innerHeight
       const l = getLenis()
       if (l) l.scrollTo(y, { immediate: true }); else window.scrollTo(0, y)
     }
@@ -135,8 +147,9 @@ export default function Proof() {
       drag.current = null
       el.classList.remove('is-drag')
       if (d.moved) {
+        const { rot0, step } = getTiming()
         const t = (window.scrollY - (ref.current!.getBoundingClientRect().top + window.scrollY)) / window.innerHeight
-        goTo(Math.round((t - ROT0) / STEP), true)
+        goTo(Math.round((t - rot0) / step), true)
         const stop = (ev: Event) => { ev.stopPropagation(); ev.preventDefault() }
         el.addEventListener('click', stop, { capture: true, once: true })
         setTimeout(() => el.removeEventListener('click', stop, { capture: true }), 0)
