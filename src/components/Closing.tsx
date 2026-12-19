@@ -45,7 +45,7 @@ export default function Closing() {
 
 function LiveClock({ name, tz }: { name: string; tz: string }) {
   const t = useClock(tz)
-  return <span className="clock"><small>{name}</small>{t}</span>
+  return <span className="clock"><small><i className="clock__dot" aria-hidden />{name}</small>{t}</span>
 }
 
 export function Footer() {
@@ -57,7 +57,7 @@ export function Footer() {
           {closing.clocks.map((c) =>
             'tz' in c && c.tz
               ? <LiveClock key={c.name} name={c.name} tz={c.tz} />
-              : <span key={c.name} className="clock"><small>{c.name}</small>{c.staticText}</span>
+              : <span key={c.name} className={`clock ${c.name === 'Hosting' ? 'clock--sage' : ''}`}><small>{c.name}</small>{c.staticText}</span>
           )}
         </div>
         <div className="foot__links">

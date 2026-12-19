@@ -24,7 +24,7 @@
 
 .process__list { padding: 40vh 0 150vh; display: grid; gap: 18px; }
 .step { position: relative; padding: 34px 32px 36px; opacity: 0.42; transition: opacity 0.5s, background 0.5s; }
-.step.is-on { opacity: 1; background: rgba(236, 230, 216, 0.035); }
+.step.is-on { opacity: 1; background: rgba(125, 140, 163, 0.06); }
 .step__n { font-size: 14px; font-weight: 600; color: var(--red-hi); }
 .step h3 { color: var(--paper); margin-top: 18px; font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -0.02em; line-height: 1.05; }
 .step p { margin-top: 14px; max-width: 460px; color: var(--mute-d); font-size: 17px; }

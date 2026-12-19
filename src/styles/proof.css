@@ -45,9 +45,9 @@
 .wcard__foot { display: flex; justify-content: space-between; align-items: center; height: 18%; padding: 0 2px; font-size: 11px; font-weight: 500; }
 .wcard__foot b { font-weight: 600; }
 .wcard__foot span { color: rgba(7, 4, 4, 0.6); }
-.art__grid { stroke: rgba(246, 221, 214, 0.07); stroke-width: 0.4; }
+.art__grid { stroke: rgba(125, 140, 163, 0.12); stroke-width: 0.4; }
 .art__ring { fill: none; stroke: rgba(227, 67, 47, 0.32); stroke-dasharray: 1.5 3; stroke-width: 0.6; }
-.art__line { fill: none; stroke: rgba(246, 221, 214, 0.55); stroke-width: 0.7; transition: stroke 0.5s; }
+.art__line { fill: none; stroke: rgba(243, 236, 225, 0.55); stroke-width: 0.7; transition: stroke 0.5s; }
 .art__node { fill: var(--paper); transition: fill 0.5s; }
 .wcard.is-on .art__line { stroke: var(--red-hi); }
 .wcard.is-on .art__node { fill: var(--red-hi); }

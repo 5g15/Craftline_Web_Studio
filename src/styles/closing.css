@@ -29,10 +29,12 @@
 .foot__brand .logomark { color: var(--red-hi); }
 .foot__clocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .clock { display: grid; gap: 4px; font-family: var(--mono); font-size: 15px; font-variant-numeric: tabular-nums; }
-.clock small { font-size: 12px; letter-spacing: 0.03em; color: var(--mute-d); }
-.foot__links { display: grid; gap: 6px; justify-items: end; font-size: 14px; color: var(--mute-d); }
+.clock small { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.03em; color: var(--slate); }
+.clock__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 8px rgba(132, 155, 127, 0.65); }
+.clock--sage { color: var(--sage); }
+.foot__links { display: grid; gap: 6px; justify-items: end; font-size: 14px; color: var(--slate); }
 .foot__links a:hover { color: var(--paper); }
-.foot__copy { grid-column: 1 / -1; font-size: 12px; color: var(--mute-d); }
+.foot__copy { grid-column: 1 / -1; font-size: 12px; color: var(--slate); }
 @media (max-width: 900px) {
   .foot__grid { grid-template-columns: 1fr; }
   .foot__clocks { grid-template-columns: repeat(2, 1fr); }

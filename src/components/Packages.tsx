@@ -49,15 +49,21 @@ export default function Packages() {
         <li className="pkgs__row pkgs__row--head" aria-hidden>
           <span>Tier</span><span>Package & Inclusions</span><span>Highlight</span><span>One-Time</span><span />
         </li>
-        {packages.rows.map((r, i) => (
-          <li key={r.name} className={`pkgs__row ${r.highlight ? 'is-featured' : ''} ${hover === i ? 'is-hover' : ''}`} onPointerEnter={() => setHover(i)}>
-            <span className="pkgs__tier">{r.tier}</span>
-            <span className="pkgs__name">{r.name}<small>{r.subtitle}</small></span>
-            <span className="pkgs__badge">{r.badge}</span>
-            <span className="pkgs__price">{r.price}</span>
-            <a className="pkgs__go" href={whatsappLink(r.whatsappText)} target="_blank" rel="noopener noreferrer">{r.ctaLabel} <span>→</span></a>
-          </li>
-        ))}
+        {packages.rows.map((r, i) => {
+          const isPositive = Boolean(r.highlight || r.price === 'S$0')
+          return (
+            <li key={r.name} className={`pkgs__row ${r.highlight ? 'is-featured' : ''} ${hover === i ? 'is-hover' : ''}`} onPointerEnter={() => setHover(i)}>
+              <span className="pkgs__tier">{r.tier}</span>
+              <span className="pkgs__name">{r.name}<small>{r.subtitle}</small></span>
+              <span className={`pkgs__badge ${isPositive ? 'is-sage' : ''}`}>
+                {isPositive && <i className="pkgs__dot" aria-hidden />}
+                {r.badge}
+              </span>
+              <span className="pkgs__price">{r.price}</span>
+              <a className="pkgs__go" href={whatsappLink(r.whatsappText)} target="_blank" rel="noopener noreferrer">{r.ctaLabel} <span>→</span></a>
+            </li>
+          )
+        })}
       </ul>
       <div className={`pkgs__preview ${hover >= 0 ? 'is-on' : ''}`} ref={preview} aria-hidden>
         {near && packages.rows.map((r, i) => {

@@ -17,7 +17,9 @@ export default function Why() {
 type Token = { w: string } | { img: PhSpec } | { count: number; unit: string }
 
 function Statement() {
+  const wrapRef = useRef<HTMLDivElement>(null)
   const ref = useRef<HTMLParagraphElement>(null)
+  const floatRef = useRef<HTMLDivElement>(null)
   const [countOn, setCountOn] = useState(false)
   const tokens = useMemo<Token[]>(() => why.statement.flatMap((t): Token[] => (typeof t === 'string' ? t.split(' ').map((w) => ({ w })) : [t])), [])
   const countIndex = tokens.findIndex((t) => 'count' in t && t.count)
@@ -30,8 +32,16 @@ function Statement() {
     if (lit > countIndex && !countOn) setCountOn(true)
   }, [countOn])
 
+  useScrollProgress(wrapRef, (p) => {
+    if (floatRef.current) {
+      // Moves upward slower than surrounding text as user scrolls down
+      const lagY = (p - 0.5) * 180
+      floatRef.current.style.setProperty('--lag-y', `${lagY.toFixed(1)}px`)
+    }
+  })
+
   return (
-    <div className="why__statement wrap">
+    <div className="why__statement wrap" ref={wrapRef}>
       <p className="why__text" ref={ref}>
         {tokens.map((t, i) =>
           'w' in t ? <span data-t key={i} className="w">{t.w} </span>
@@ -39,6 +49,15 @@ function Statement() {
           : <span data-t key={i} className="w w--count"><Odometer value={String(t.count).padStart(2, '0')} active={countOn} /> {t.unit} </span>
         )}
       </p>
+      <div className="why__float" ref={floatRef} aria-hidden>
+        <img
+          src={why.floatingPreview.src}
+          alt={why.floatingPreview.label}
+          className="why__float-img"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
   )
 }

@@ -49,7 +49,7 @@ export default function Showcase() {
             <p className="niche__text">{n.text}</p>
             <dl className="niche__stats">
               <div><dt>Target load (ms)</dt><dd><Odometer value={n.loadMs} active={inView} /></dd></div>
-              <div><dt>Hosting (S$/mo)</dt><dd><Odometer value={n.hostingCost} active={inView} /></dd></div>
+              <div className="is-sage"><dt>Hosting (S$/mo)</dt><dd><Odometer value={n.hostingCost} active={inView} /></dd></div>
               <div><dt>Launch (hrs)</dt><dd><Odometer value={n.turnaroundHrs} active={inView} /></dd></div>
               <div><dt>From (S$)</dt><dd><Odometer value={n.startingPrice} active={inView} /></dd></div>
             </dl>

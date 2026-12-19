@@ -7,15 +7,17 @@
   padding: clamp(26px, 3vw, 44px) var(--pad); border-top: 1px solid var(--line-d); position: relative;
   transition: background 0.35s, padding 0.5s var(--out);
 }
-.pkgs__row--head { font-size: 13px; color: var(--mute-d); padding-block: 16px; }
-.pkgs__row.is-hover { background: rgba(246, 221, 214, 0.045); padding-left: calc(var(--pad) + 20px); }
+.pkgs__row--head { font-size: 13px; color: var(--slate); padding-block: 16px; }
+.pkgs__row.is-hover { background: rgba(125, 140, 163, 0.06); padding-left: calc(var(--pad) + 20px); }
 .pkgs__row.is-featured { background: rgba(227, 67, 47, 0.08); }
 .pkgs__tier { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: clamp(22px, 2.4vw, 38px); letter-spacing: -0.02em; line-height: 1; transition: color 0.3s; white-space: nowrap; }
 .pkgs__row.is-hover .pkgs__tier, .pkgs__row.is-featured .pkgs__tier { color: var(--red-hi); }
 .pkgs__name { display: grid; gap: 6px; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600; }
 .pkgs__name small { font-size: 14px; font-weight: 400; color: var(--mute-d); max-width: 56ch; }
-.pkgs__badge { display: inline-flex; justify-self: start; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-d); font-size: 12px; color: var(--mute-d); white-space: nowrap; }
-.pkgs__row.is-featured .pkgs__badge { border-color: var(--red); color: var(--red-hi); }
+.pkgs__badge { display: inline-flex; align-items: center; gap: 7px; justify-self: start; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-d); font-size: 12px; color: var(--slate); white-space: nowrap; }
+.pkgs__row.is-featured .pkgs__badge { border-color: rgba(132, 155, 127, 0.5); color: var(--sage); }
+.pkgs__badge.is-sage { border-color: rgba(132, 155, 127, 0.45); color: var(--sage); }
+.pkgs__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); flex-shrink: 0; }
 .pkgs__price { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: clamp(22px, 2vw, 32px); white-space: nowrap; }
 .pkgs__go { justify-self: end; display: inline-flex; gap: 10px; padding: 14px 22px; border-radius: 999px; border: 1px solid var(--line-d); font-size: 15px; transition: background 0.3s, color 0.3s, border-color 0.3s; white-space: nowrap; }
 .pkgs__go span { transition: transform 0.4s var(--out); }

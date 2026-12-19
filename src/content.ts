@@ -61,27 +61,33 @@ export const hero = {
   scrollHint: 'Scroll to explore',
 }
 
-export const why: { statement: StatementToken[]; scatterIntro: string; scatterBody: string; photos: PhSpec[] } = {
+export const why: {
+  statement: StatementToken[]
+  floatingPreview: PhSpec
+  scatterIntro: string
+  scatterBody: string
+  photos: PhSpec[]
+} = {
   statement: [
     'Great neighbourhood shops lose daily Google searchers to slow links and free banners.',
-    { img: { tone: 'terracotta', label: 'Mobile preview', src: 'img/still-cafe.jpg' } },
     'So we build your real site first, hosted at S$0/month, launched in',
     { count: 48, unit: 'hrs' },
     'with zero lock-in.',
   ],
+  floatingPreview: { tone: 'matcha', label: 'Still Cafe · Live Preview', src: 'img/still-cafe.jpg' },
   scatterIntro: 'Built for how Singapore customers actually buy. ',
   scatterBody: 'Fast mobile load on 4G, interactive menus you can edit in Google Sheets, 1-tap WhatsApp orders, and Google Maps SEO wired cleanly from day one.',
   photos: [
     { tone: 'matcha', label: 'Still Cafe · AMK Preview', src: 'img/still-cafe.jpg' },
-    { tone: 'crimson', label: '3D Hero Showcase' },
-    { tone: 'espresso', label: 'Mobile Menu & Search' },
-    { tone: 'charcoal', label: '1-Tap WhatsApp Orders' },
-    { tone: 'terracotta', label: 'Google Sheets Self-Edit' },
-    { tone: 'slate', label: 'Live SGT Open Badge' },
-    { tone: 'cream', label: 'Custom Bakery Enquiry' },
-    { tone: 'studio', label: 'Cloudflare Edge HTTPS' },
-    { tone: 'espresso', label: 'LocalBusiness Schema' },
-    { tone: 'crimson', label: 'Clean Client Handoff' },
+    { tone: 'crimson', label: '3D Hero Showcase', src: 'img/tunnel-3d-hero.jpg' },
+    { tone: 'espresso', label: 'Mobile Menu & Search', src: 'img/tunnel-mobile-menu.jpg' },
+    { tone: 'charcoal', label: '1-Tap WhatsApp Orders', src: 'img/tunnel-whatsapp-order.jpg' },
+    { tone: 'terracotta', label: 'Google Sheets Self-Edit', src: 'img/tunnel-sheets-cms.jpg' },
+    { tone: 'slate', label: 'Live SGT Open Badge', src: 'img/tunnel-sgt-badge.jpg' },
+    { tone: 'cream', label: 'Custom Bakery Enquiry', src: 'img/tunnel-bakery-funnel.jpg' },
+    { tone: 'studio', label: 'Cloudflare Edge HTTPS', src: 'img/tunnel-edge-https.jpg' },
+    { tone: 'espresso', label: 'LocalBusiness Schema', src: 'img/tunnel-local-seo.jpg' },
+    { tone: 'crimson', label: 'Clean Client Handoff', src: 'img/tunnel-handoff-loom.jpg' },
   ],
 }
 
@@ -111,7 +117,7 @@ export const showcase: { title: [string, string]; list: Niche[] } = {
       startingPrice: 199,
       tag: '0% commission direct cake orders',
       text: 'Turn Google searchers into high-ticket custom cake and festive bake enquiries with a pre-filled WhatsApp order builder, walk-in vs. delivery pricing clarity, and an editable seasonal menu.',
-      ph: { tone: 'terracotta', label: 'Custom Bakeries · Cake Order Funnel' },
+      ph: { tone: 'terracotta', label: 'Custom Bakeries · Cake Order Funnel', src: 'img/tunnel-bakery-funnel.jpg' },
       seed: 23,
     },
     {
@@ -175,19 +181,19 @@ export const process: { title: string; titleEm: string; steps: Step[] } = {
     {
       n: '03',
       title: 'Refine & lock in',
-      ph: { tone: 'matcha', label: '03 · Tailored polish & 3D hero' },
+      ph: { tone: 'matcha', label: '03 · Tailored polish & 3D hero', src: 'img/tunnel-3d-hero.jpg' },
       text: 'Love the preview? Confirm your tier (S$199, S$299, or S$349), send a 50% PayNow deposit, and share your photos or menu tweaks.',
     },
     {
       n: '04',
       title: 'Domain & Google Maps',
-      ph: { tone: 'espresso', label: '04 · Custom domain & SEO indexing' },
+      ph: { tone: 'espresso', label: '04 · Custom domain & SEO indexing', src: 'img/tunnel-local-seo.jpg' },
       text: 'We connect your own custom domain, wire up LocalBusiness schema, submit your sitemap to Google Search Console, and update your Google Maps website button.',
     },
     {
       n: '05',
       title: 'Clean handoff',
-      ph: { tone: 'crimson', label: '05 · Full ownership & 3-min Loom' },
+      ph: { tone: 'crimson', label: '05 · Full ownership & 3-min Loom', src: 'img/tunnel-handoff-loom.jpg' },
       text: 'You own your domain and site outright on S$0/month Cloudflare Pages—complete with a 3-minute walkthrough video and 14 days of free post-launch bug fixes.',
     },
   ],
